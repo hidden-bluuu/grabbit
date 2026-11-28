@@ -1,0 +1,90 @@
+/* The settings page, laid out like Chrome's settings: a top bar, a menu on
+   the left and the settings in cards. Colours and controls come from theme.css. */
+
+html { scroll-padding-top: 72px; }
+
+/* ---------- top bar ---------- */
+.toolbar {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px;
+  height: 56px; padding: 0 24px; background: var(--bg); border-bottom: 1px solid transparent;
+}
+.toolbar.is-stuck { border-bottom-color: var(--separator); }
+.toolbar img { width: 28px; height: 28px; }
+.toolbar h1 { font-size: 22px; font-weight: 400; line-height: 28px; }
+
+/* ---------- menu and content ---------- */
+.layout { display: grid; grid-template-columns: 256px minmax(0, 1fr); align-items: start; }
+main { width: 100%; max-width: 728px; margin: 0 auto; padding: 0 24px 64px; }
+
+.menu { position: sticky; top: 56px; padding: 8px 0; }
+.menu a {
+  display: flex; align-items: center; gap: 20px; height: 40px; margin-right: 16px; padding: 0 24px;
+  border-radius: 0 999px 999px 0; color: var(--text); font-weight: 500; text-decoration: none;
+}
+.menu a:hover { background: var(--hover); }
+.menu a[aria-current="true"] { background: var(--accent-container); color: var(--on-accent-container); }
+.menu a .i { color: var(--text-2); }
+.menu a[aria-current="true"] .i { color: currentColor; }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .menu { display: none; }
+}
+
+/* ---------- sections ---------- */
+section { padding-top: 24px; }
+section h2 { margin: 0 0 12px; font-size: 16px; font-weight: 500; line-height: 24px; }
+.note { margin-top: 8px; padding: 0 20px; color: var(--text-2); }
+
+/* ---------- site icons ---------- */
+.site { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 6px; color: #fff; }
+.site svg { width: 15px; height: 15px; stroke-width: 2.2; }
+.t-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.t-x, .t-threads { background: #000; }
+.t-x svg { width: 12px; height: 12px; }
+.t-reddit { background: #ff4500; }
+.t-youtube { background: #ff0000; }
+.t-youtube svg { width: 17px; height: 17px; }
+@media (prefers-color-scheme: dark) { .t-x, .t-threads { box-shadow: inset 0 0 0 1px var(--outline-variant); } }
+/* a site that is off fades back */
+label.row:has(.site):has(input:not(:checked)) :is(.site, .row-text) { opacity: 0.5; }
+
+/* ---------- a group of choices ---------- */
+.group > legend { float: left; width: 100%; }
+.group > legend + * { clear: both; }
+.radio { display: flex; align-items: flex-start; gap: 16px; padding: 6px 20px; cursor: pointer; }
+.radio:last-of-type { padding-bottom: 14px; }
+.radio:hover { background: var(--hover); }
+.radio input { margin-top: 2px; }
+
+/* ---------- text fields, slider, example ---------- */
+input.short { width: 200px; }
+.stack { flex-wrap: wrap; }
+.stack .row-text { flex-basis: 100%; }
+.stack input[type="text"] { flex: 1 1 100%; font-family: var(--mono); font-size: 12px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
+.tags button {
+  height: 28px; padding: 0 10px; border: 1px solid var(--outline-variant); border-radius: 8px; background: transparent;
+  color: var(--text-2); font: 12px var(--mono); cursor: pointer;
+}
+.tags button:hover { background: var(--hover); color: var(--text); }
+
+.slider { flex: none; width: 160px; margin: 0; cursor: pointer; }
+.value { flex: none; width: 68px; color: var(--text-2); text-align: right; font-variant-numeric: tabular-nums; }
+
+.example { margin-top: 4px; color: var(--text-2); font: 12px/18px var(--mono); overflow-wrap: anywhere; }
+.example li + li { margin-top: 4px; }
+
+/* ---------- shortcut and about ---------- */
+.shortcut { color: var(--text-2); }
+#change-shortcut .i { color: var(--text-2); }
+.about img { width: 40px; height: 40px; flex: none; }
+
+@media (max-width: 560px) {
+  main { padding-inline: 12px; }
+  .row:has(.slider), .row:has(input.short) { flex-wrap: wrap; }
+  .row:has(.slider) .row-text, .row:has(input.short) .row-text { flex-basis: 100%; }
+  .slider { flex: 1; }
+  input.short { flex: 1; width: auto; }
+}

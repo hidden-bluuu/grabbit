@@ -1,0 +1,51 @@
+/* The button in each post's action bar is a copy of X's share button, so
+   size, spacing and the hover circle come from X. Only the state colours are ours. */
+
+.gb-x-action {
+  cursor: pointer;
+}
+
+.gb-x-action svg {
+  transform-origin: center;
+}
+
+.gb-x-action:hover:not([data-state="busy"]),
+.gb-x-action:focus-visible,
+.gb-x-action[data-state="saved"] {
+  color: rgb(29, 155, 240) !important;
+}
+
+.gb-x-action[data-state="done"] {
+  color: rgb(0, 186, 124) !important;
+}
+
+.gb-x-action[data-state="error"] {
+  color: rgb(244, 33, 46) !important;
+}
+
+.gb-x-action[data-state="busy"] {
+  cursor: progress;
+}
+
+.gb-x-action[data-state="busy"] svg {
+  animation: gb-spin 0.8s linear infinite;
+}
+
+.gb-x-action[data-state="done"] svg {
+  animation: gb-x-pop 0.35s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+@keyframes gb-x-pop {
+  0% {
+    transform: scale(0.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-x-action[data-state="done"] svg {
+    animation: none;
+  }
+}

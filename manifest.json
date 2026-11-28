@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "Grabbit",
+  "version": "2.0.0",
+  "description": "Downloads photos and videos from Instagram, X, Threads and Reddit, and thumbnails from YouTube, at the highest available resolution.",
+  "permissions": ["downloads", "contextMenus", "storage", "offscreen"],
+  "host_permissions": [
+    "https://cdn.syndication.twimg.com/*",
+    "https://v.redd.it/*",
+    "https://i.ytimg.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Grabbit",
+    "default_popup": "ui/popup.html"
+  },
+  "options_ui": {
+    "page": "ui/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "download-post": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Download the post under the mouse pointer or the open post"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*", "https://mobile.x.com/*", "https://mobile.twitter.com/*"],
+      "js": ["sites/x/parse.js", "sites/x/hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*", "https://mobile.x.com/*", "https://mobile.twitter.com/*"],
+      "js": ["core/shared.js", "core/page.js", "sites/x/parse.js", "sites/x/content.js"],
+      "css": ["core/page.css", "sites/x/x.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["core/shared.js", "core/page.js", "sites/instagram/content.js"],
+      "css": ["core/page.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.threads.com/*", "https://www.threads.net/*"],
+      "js": ["sites/threads/parse.js", "sites/threads/hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.threads.com/*", "https://www.threads.net/*"],
+      "js": ["core/shared.js", "core/page.js", "sites/threads/parse.js", "sites/threads/content.js"],
+      "css": ["core/page.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://*.reddit.com/*"],
+      "js": ["core/shared.js", "core/page.js", "sites/reddit/content.js"],
+      "css": ["core/page.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "exclude_matches": ["https://www.youtube.com/embed/*"],
+      "js": ["core/shared.js", "core/page.js", "sites/youtube/content.js"],
+      "css": ["core/page.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

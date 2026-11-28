@@ -1,0 +1,260 @@
+/* Grabbit's on-page pieces. Every rule starts from `all: initial` so the
+   site's own styles can't reach in. */
+
+/* ---- Pill on photos and videos ---------------------------------------- */
+
+#gb-pill {
+  all: initial;
+  position: fixed;
+  z-index: 2147483646;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  background: rgba(15, 20, 25, 0.75);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-3px) scale(0.96);
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease,
+    background-color 0.14s ease;
+}
+
+#gb-pill.gb-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+#gb-pill button {
+  all: initial;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  color: #fff;
+  font: 700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.14s ease;
+}
+
+#gb-pill .gb-one {
+  padding-left: 9px;
+}
+
+#gb-pill .gb-all {
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+#gb-pill button[hidden] {
+  display: none;
+}
+
+#gb-pill button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#gb-pill button:focus-visible {
+  outline: 2px solid #ff8a5c;
+  outline-offset: -2px;
+}
+
+#gb-pill svg {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+#gb-pill[data-state="busy"] .gb-one,
+#gb-pill .gb-all[data-state="busy"] {
+  cursor: progress;
+}
+
+#gb-pill[data-state="busy"] .gb-one svg {
+  animation: gb-spin 0.8s linear infinite;
+}
+
+#gb-pill[data-state="done"] .gb-one,
+#gb-pill .gb-all[data-state="done"] {
+  background: rgba(0, 186, 124, 0.92);
+}
+
+#gb-pill[data-state="error"] .gb-one,
+#gb-pill .gb-all[data-state="error"] {
+  background: rgba(244, 33, 46, 0.92);
+}
+
+/* ---- Floating button on an open post ------------------------------------ */
+
+#gb-page {
+  all: initial;
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 2147483645;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 18px 0 14px;
+  border-radius: 9999px;
+  background: #e4572e;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font: 700 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transform: translateX(-50%);
+  transition: background-color 0.15s ease;
+}
+
+#gb-page[data-position="bottom"] {
+  top: auto;
+  bottom: 22px;
+}
+
+#gb-page[hidden] {
+  display: none;
+}
+
+#gb-page:hover {
+  background: #c9461f;
+}
+
+#gb-page:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+#gb-page svg {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+#gb-page[data-state="saved"] {
+  background: #3d4a56;
+}
+
+#gb-page[data-state="busy"] {
+  cursor: progress;
+}
+
+#gb-page[data-state="busy"] svg {
+  animation: gb-spin 0.8s linear infinite;
+}
+
+#gb-page[data-state="done"] {
+  background: rgb(0, 186, 124);
+}
+
+#gb-page[data-state="error"] {
+  background: rgb(244, 33, 46);
+}
+
+/* ---- Toast ------------------------------------------------------------- */
+
+#gb-toast {
+  all: initial;
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  max-width: min(calc(100vw - 32px), 460px);
+  padding: 12px 18px 12px 14px;
+  border-radius: 9999px;
+  background: rgb(20, 25, 30);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.24),
+    0 1px 3px rgba(0, 0, 0, 0.12);
+  color: #fff;
+  font: 500 15px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    background-color 0.18s ease;
+}
+
+#gb-toast.gb-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#gb-toast[data-kind="done"] {
+  background: rgb(0, 168, 112);
+}
+
+#gb-toast[data-kind="error"] {
+  background: rgb(224, 36, 48);
+}
+
+#gb-toast svg {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+#gb-toast[data-kind="busy"] svg {
+  animation: gb-spin 0.8s linear infinite;
+}
+
+#gb-toast span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Stays clear of the floating button when that sits at the bottom. */
+body:has(#gb-page[data-position="bottom"]:not([hidden])) #gb-toast {
+  bottom: 76px;
+}
+
+/* Leaves room for the sites' bottom tab bars on narrow screens. */
+@media (max-width: 700px) {
+  #gb-toast {
+    bottom: 76px;
+  }
+}
+
+@keyframes gb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gb-pill,
+  #gb-page,
+  #gb-toast {
+    transition: none !important;
+  }
+
+  #gb-pill[data-state="busy"] .gb-one svg,
+  #gb-page[data-state="busy"] svg,
+  #gb-toast[data-kind="busy"] svg {
+    animation-duration: 1.6s !important;
+  }
+}

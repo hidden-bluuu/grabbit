@@ -1,0 +1,36 @@
+/* The toolbar popup, in the same Chrome style as the settings page.
+   Colours and controls come from theme.css. */
+
+body { width: 320px; padding: 12px; }
+
+/* ---------- header ---------- */
+.head { display: flex; align-items: center; gap: 10px; padding: 2px 4px 12px; }
+.head img { width: 24px; height: 24px; }
+.head h1 { font-size: 15px; font-weight: 500; }
+
+/* the site this tab is on */
+.site { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--text-2); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #1e8e3e; }
+.site.is-off .dot { background: var(--outline); }
+
+/* ---------- actions ---------- */
+.actions { display: grid; gap: 8px; }
+/* on YouTube: Thumbnail and Copy yt-dlp side by side */
+.actions:has(#copy-command:not([hidden])) { grid-template-columns: 1fr 1fr; }
+.actions .hint { grid-column: 1 / -1; }
+.actions .btn { width: 100%; height: 40px; }
+.hint { margin: 0 4px; color: var(--text-2); text-align: center; text-wrap: pretty; }
+
+/* ---------- quick settings ---------- */
+.card { margin-top: 12px; }
+.row { gap: 12px; padding: 10px 16px; }
+.stack { flex-wrap: wrap; }
+.stack select { flex: 1 1 auto; }
+.stack .row-text { flex: none; }
+.example { flex-basis: 100%; color: var(--text-2); font: 11px/16px var(--mono); overflow-wrap: anywhere; }
+.example li + li { margin-top: 4px; }
+.example b { font-weight: 400; color: var(--text-2); font-family: var(--font); }
+.example b::after { content: ": "; }
+
+/* ---------- footer ---------- */
+.foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }

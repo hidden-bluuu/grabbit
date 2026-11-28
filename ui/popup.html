@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <img src="../icons/icon48.png" alt="" width="24" height="24" />
+      <h1>Grabbit</h1>
+      <span id="site" class="site" hidden><span class="dot" aria-hidden="true"></span><span id="site-name"></span></span>
+    </header>
+
+    <div class="actions">
+      <button id="download" class="btn btn-action" type="button" disabled>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" /></svg>
+        <span id="download-label">Download this post</span>
+      </button>
+      <button id="copy-command" class="btn" type="button" hidden>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.75" y="8.75" width="11.5" height="11.5" rx="2.25" /><path d="M15.25 8.75v-2.5a2.5 2.5 0 0 0-2.5-2.5h-6.5a2.5 2.5 0 0 0-2.5 2.5v6.5a2.5 2.5 0 0 0 2.5 2.5h2.5" /></svg>
+        <span id="copy-label">Copy yt-dlp command</span>
+      </button>
+      <p id="hint" class="hint" hidden></p>
+    </div>
+
+    <div class="card">
+      <div class="row stack">
+        <span class="row-text"><label class="row-label" for="folder-mode">Folders</label></span>
+        <select id="folder-mode" data-setting="folderMode">
+          <option value="auto">Smart</option>
+          <option value="post">A folder for every post</option>
+          <option value="shared">All files side by side</option>
+          <option value="none">No folder</option>
+        </select>
+        <ul id="preview" class="example" aria-label="Where files go"></ul>
+      </div>
+      <div class="row">
+        <span class="row-text"><label class="row-label" for="media-types">Download</label></span>
+        <select id="media-types" data-setting="mediaTypes">
+          <option value="all">Photos and videos</option>
+          <option value="photos">Photos only</option>
+          <option value="videos">Videos only</option>
+        </select>
+      </div>
+      <label class="row">
+        <span class="row-text"><span class="row-label">Save the post text</span></span>
+        <input type="checkbox" switch role="switch" data-setting="saveText" />
+      </label>
+    </div>
+
+    <footer class="foot">
+      <button id="settings" class="btn" type="button">All settings</button>
+      <button id="open-folder" class="btn" type="button">Open Downloads</button>
+    </footer>
+
+    <script src="../core/shared.js"></script>
+    <script src="bind.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
